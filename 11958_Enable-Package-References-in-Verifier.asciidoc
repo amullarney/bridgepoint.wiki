@@ -17,11 +17,11 @@ This capability is supported by the BridgePoint Editor and various model compile
 ===== 3.2.1 Any instances of such classes, created within the parent component context, will be displayable.
 ===== 3.2.2 Operations defined on such classes - both instance and class based - shall execute in invoking component context.
 ===== 3.2.3 Mathematically derived attributes defined on such classes shall evaluate correctly.
-===== 3.2.4 State and transition activities define in instance-based class models of such classes shall execute in invoking component context.
+===== 3.2.4 State and transition activities defined in instance-based class models of such classes shall execute in invoking component context.
 ====== 3.2.4.1 Note: Class-based state models are not addressed: see BridgePoint issue 12218.
 ==== 3.3 Functions defined within a referred-to package shall appear as "children" of an assigned referring package.
 ===== 3.3.1 Any instances of such functions may be executed; they will execute in the context of the parent component.
-==== 3.4 Bridge operations defined in External Entities defined in referred-to packages shall be executable in invoking component context.
+==== 3.4 Bridge operations in External Entities defined in referred-to packages shall be executable in the invoking component context.
 
 
 === 4 Analysis
