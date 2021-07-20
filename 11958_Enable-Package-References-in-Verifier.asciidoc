@@ -21,7 +21,7 @@ This capability is supported by the BridgePoint Editor and various model compile
 ====== 3.2.4.1 Note: Class-based state models are not addressed: see BridgePoint issue 12218.
 ==== 3.3 Functions defined within a referred-to package shall appear as "children" of an assigned referring package.
 ===== 3.3.1 Any instances of such functions may be executed; they will execute in the context of the parent component.
-==== 3.4 Bridge operations in External Entities defined in referred-to packages shall be executable in the invoking component context.
+==== 3.4 Bridge operations in External Entities defined in referred-to packages shall execute in the invoking component context.
 
 
 === 4 Analysis
@@ -43,6 +43,10 @@ ElementPackaging::Package.ownsExecutableElementsOrChildOwnsExecutableElements an
 PackageableElement.collectVisibleElementsForName must follow R1402 as the referring package is 'empty'.
 
 ParserAllActivityModifier.java in org.xtuml.bp.als.oal must follow R1402 when collecting instances of Functions, Operations, State Activities, Transition Activities, Mathematically-derived Attributes and Bridge Operations. It must also, in initializeBodies, recurse into a referenced Package discovered across R1402.
+
+The various tree views in Verifier are populated by generated adapter classes which make use of hand-coded relationship chain strings which specify navigation paths to elements of interest. For Session Explorer to have visibilty of referred-to artifacts some additional navigations are required. An added complexity is that some of these navigations must follow R1402 when determining whether there is content of interest, but must not be followed when evaluating packages for visibilty. A boolean attribute to allow suppression of visibility is added to the T_TPS node of UITree and tested in create_generic_packages when generating PackagesAdapter.java.
+
+
 
 
 
