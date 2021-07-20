@@ -42,31 +42,16 @@ ElementPackaging::Package.ownsExecutableElementsOrChildOwnsExecutableElements an
 
 PackageableElement.collectVisibleElementsForName must follow R1402 as the referring package is 'empty'.
 
-ParserAllActivityModifier.java in org.xtuml.bp.als.oal must follow R1402 when collecting instances of Functions, Operations, State Activities, Transition Activities, Mathematically-derived Attributes and Bridge Operations. It must also, in initializeBodies, recurse into a referenced Package discovered across R1402.
+ParserAllActivityModifier.java in org.xtuml.bp.als.oal must follow R1402 when collecting instances of Functions, Operations, State Activities, Transition Activities, Mathematically-derived Attributes and Bridge Operations. It must also, in initializeBodies, recurse into a referenced Package discovered across R1402. The R1402 relation is also followed in method resetPackagesBelow.
 
-The various tree views in Verifier are populated by generated adapter classes which make use of hand-coded relationship chain strings which specify navigation paths to elements of interest. For Session Explorer to have visibilty of referred-to artifacts some additional navigations are required. An added complexity is that some of these navigations must follow R1402 when determining whether there is content of interest, but must not be followed when evaluating packages for visibilty. A boolean attribute to allow suppression of visibility is added to the T_TPS node of UITree and tested in create_generic_packages when generating PackagesAdapter.java.
+The various tree views in Verifier are populated by generated adapter classes which make use of hand-coded relationship chain strings which specify navigation paths to elements of interest. For Session Explorer to have visibilty of referred-to artifacts some additional navigations are required. An added complexity is that some of these navigations must follow R1402 when determining whether there is content of interest, but must not be followed when evaluating packages for visibilty. A boolean attribute to allow suppression of visibility is added to the T_TPS node of UITree, populated in org.xtuml.bp.session::sql::UITree.pei.sql, and tested in create_generic_packages when generating PackagesAdapter.java.
 
+Thus, referenced packages are scanned when evaluating assigned packages for content, but are not made visible in their own right; their content appears as if declared in the assigned package.
 
-
-
-
-
+An inconsistent - and, where package references are in effect, erroneous - retrieval of the execution engine in effect in TIM.java must be corrected.
 
 === 7 Implementation Comments
 
-If the design cannot be implemented as written or if it needs some
-modification, enumerate the changes to the design in this section. If there
-was no preceding design note, then this section documents any deviations from
-the implementation as presented at the pre-implementation engineering review.
-
-.Recommended Type Mapping
-[options="header"]
-|===
-| MASL type  | xtUML type recommendation
-| boolean    | Use native `boolean`
-| byte       | Create UDT with core type `integer`
-| character  | Create UDT with core type `integer`
-|===
 
 ==== 7.1 Item 1
 
@@ -86,19 +71,11 @@ the implementation as presented at the pre-implementation engineering review.
 
 === 8 Acceptance Test
 
-Outline all the tests that need to pass and describe the method that you
-will use to design and perform the tests.
-
-. Here is another ordered list element allowing the renderer to do the work.
-  This may be better for unit test steps that do not get explicitly referenced.
-. second one
-  .. enumerated sub first
-  .. enumerated sub second
-. third
+A multi-component project with multi-component packages assigned as package references exercises instance creation, operation invocation (including class-based), event generation (some with timer delay) to state models with state and transition activities, attribute access (including MDA), functions, and Bridge operations has been successfully executed in Verifier.
 
 === 9 User Documentation
 
-Describe the end user documentation that was added for this change.
+No9ne
 
 === 10 Code Changes
 
