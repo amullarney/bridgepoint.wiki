@@ -53,7 +53,6 @@ An inconsistent - and, where package references are in effect, erroneous - retri
 
 === 7 Implementation Comments
 
-It would have been less unhelpful if there were fewer instances of duplicate names of files - .sql, .arc. .inc.; meaningless tests of unused statuses etc.; copy-paste of inapplicable descriptions - when there were any descriptions at all..
 
 === 8 Acceptance Test
 
