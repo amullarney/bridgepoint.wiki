@@ -22,7 +22,7 @@ This capability is supported by the BridgePoint Editor and various model compile
 ==== 3.3 Functions defined within a referred-to package shall appear as "children" of an assigned referring package in Session Explorer.
 ===== 3.3.1 Any instances of such functions may be executed; they will execute in the context of the parent component.
 ==== 3.4 Bridge operations in External Entities defined in referred-to packages shall execute in the invoking component context.
-===== 3.4.1 Note: As Bridge operations are not intende to be directly invocable, they will not be displayed in Session Explorer.
+===== 3.4.1 Note: As Bridge operations are not intended to be directly invocable, they are not displayed in Session Explorer.
 
 
 === 4 Analysis
