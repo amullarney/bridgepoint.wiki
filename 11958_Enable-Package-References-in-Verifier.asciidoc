@@ -56,7 +56,7 @@ An inconsistent - and, where package references are in effect, erroneous - retri
 
 === 8 Acceptance Test
 
-A multi-component project with multi-component packages assigned as package references exercises instance creation, operation invocation (including class-based), event generation (some with timer delay) to state models with state and transition activities, attribute access (including MDA), functions, and Bridge operations has been successfully executed in Verifier.
+A multi-component project with multi-component packages assigned as package references which exercises instance creation, operation invocation (including class-based), event generation (some with timer delay) to state models with state and transition activities, attribute access (including MDA), functions, and Bridge operations has been successfully executed in Verifier.
 
 === 9 User Documentation
 
@@ -66,10 +66,6 @@ None
 
 - fork/repository: https://github.com/amullarney/bridgepoint
 - branch: https://github.com/amullarney/bridgepoint/tree/11958_research_stage9
-
-----
- Put the file list here
-----
 
 === 11 Document References
 
