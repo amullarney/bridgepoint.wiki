@@ -12,21 +12,22 @@ This capability is supported by the BridgePoint Editor and various model compile
 
 === 3 Requirements
 
-==== 3.1 Assigned packages within any component shall be displayable in Session Explorer; they may retain their unassigned name.
-==== 3.2 Classes defined within a referred-to package shall appear as "children" of an assigned referring package.
-===== 3.2.1 Any instances of such classes, created within the parent component context, will be displayable.
+==== 3.1 Assigned packages within any component shall be displayable in Session Explorer; they shall retain their pre-assignment names.
+==== 3.2 Classes defined within a referred-to package shall appear as "children" of an assigned referring package in Session Explorer.
+===== 3.2.1 Any instances of such classes, created within the parent component context, will be displayable in Session Explorer.
 ===== 3.2.2 Operations defined on such classes - both instance and class based - shall execute in invoking component context.
-===== 3.2.3 Mathematically derived attributes defined on such classes shall evaluate correctly.
+===== 3.2.3 Mathematically derived attributes defined on such classes shall evaluate correctly when accessed.
 ===== 3.2.4 State and transition activities defined in instance-based class models of such classes shall execute in invoking component context.
 ====== 3.2.4.1 Note: Class-based state models are not addressed: see BridgePoint issue 12218.
-==== 3.3 Functions defined within a referred-to package shall appear as "children" of an assigned referring package.
+==== 3.3 Functions defined within a referred-to package shall appear as "children" of an assigned referring package in Session Explorer.
 ===== 3.3.1 Any instances of such functions may be executed; they will execute in the context of the parent component.
 ==== 3.4 Bridge operations in External Entities defined in referred-to packages shall execute in the invoking component context.
+===== 3.4.1 Note: As Bridge operations are not intende to be directly invocable, they will not be displayed in Session Explorer.
 
 
 === 4 Analysis
 
-Package references are implemented by using a reflexive associative relationship between the definitions of each referring package and the referred-to package to which it is assigned. This task involves determining when and under which circumstances this relationship should be navigated.
+Package references are implemented by using a reflexive associative relationship between the definition of each referring package and the referred-to package to which it is assigned. This task involves determining when, and under which circumstances, this relationship should be navigated.
 
 === 5 Design
 
@@ -40,11 +41,11 @@ ElementPackaging::Package.InitializeClasses must follow R1402 to collect class d
 
 ElementPackaging::Package.ownsExecutableElementsOrChildOwnsExecutableElements and ElementPackaging::Package.isExecutingOrIsChildExecuting must follow R1402 so that the referring package is seen as containing artifacts of interest.
 
-PackageableElement.collectVisibleElementsForName must follow R1402 as the referring package is 'empty'.
+PackageableElement.collectVisibleElementsForName must follow R1402 as the referring package appears 'empty'.
 
 ParserAllActivityModifier.java in org.xtuml.bp.als.oal must follow R1402 when collecting instances of Functions, Operations, State Activities, Transition Activities, Mathematically-derived Attributes and Bridge Operations. It must also, in initializeBodies, recurse into a referenced Package discovered across R1402. The R1402 relation is also followed in method resetPackagesBelow.
 
-The various tree views in Verifier are populated by generated adapter classes which make use of hand-coded relationship chain strings which specify navigation paths to elements of interest. For Session Explorer to have visibilty of referred-to artifacts some additional navigations are required. An added complexity is that some of these navigations must follow R1402 when determining whether there is content of interest, but must not be followed when evaluating packages for visibilty. A boolean attribute to allow suppression of visibility is added to the T_TPS node of UITree, populated in org.xtuml.bp.session::sql::UITree.pei.sql, and tested in create_generic_packages when generating PackagesAdapter.java.
+The various tree views in Verifier are populated by generated adapter classes which make use of hand-coded relationship chains, expressed as  strings in .sql files, which specify navigation paths to elements of interest. For Session Explorer to have visibilty of referred-to artifacts some additional navigations are required. An added complexity is that some of these navigations must follow R1402 when determining whether there is content of interest, but must not be followed when evaluating packages for visibilty. A boolean attribute to allow suppression of visibility is added to the T_TPS node of org.xtuml.bp..ui.tree::UITree::UITree, populated by org.xtuml.bp.session::sql::UITree.pei.sql, and tested in create_generic_packages when generating PackagesAdapter.java.
 
 Thus, referenced packages are scanned when evaluating assigned packages for content, but are not made visible in their own right; their content appears as if declared in the assigned package.
 
@@ -52,7 +53,7 @@ An inconsistent - and, where package references are in effect, erroneous - retri
 
 === 7 Implementation Comments
 
-
+It would have been less unhelpful if there were fewer instances of duplicate names of files - .sql, .arc. .inc.; meaningless tests of unused statuses etc.; copy-paste inapplicable descriptions - when there were any descriptions at all..
 
 === 8 Acceptance Test
 
