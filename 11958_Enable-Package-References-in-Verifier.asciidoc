@@ -34,7 +34,7 @@ A combination of code analysis by examination, tracing of behavior with a debugg
 
 === 6 Work required
 
-The relation R1402 is a reflexive associative which links referring package(s) to a referred-to package definition.788
+The relation R1402 is a reflexive associative which links referring package(s) to a referred-to package definition.
 
 ElementPackaging::Package.InitializeClasses must follow R1402 to collect class definitions from a referred to package. The classes must, however, be initialized in the context of the correct execution engine, i.e. the invoking Component.
 
@@ -48,7 +48,7 @@ The various tree views in Verifier are populated by generated adapter classes wh
 
 Thus, referenced packages are scanned when evaluating assigned packages for content, but are not made visible in their own right; their content appears as if declared in the assigned package.
 
-An inconsistent - and, where package references are in effect, erroneous - retrieval of the execution engine in effect in TIM.java must be corrected.
+An inconsistent - and, where package references are in effect, erroneous - retrieval of the execution engine in effect in TIM.java must be corrected. The consistent retrieval is timersMap.get(timersList.get(0))
 
 === 7 Implementation Comments
 
