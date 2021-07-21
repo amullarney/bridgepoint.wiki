@@ -25,6 +25,7 @@ This capability is supported by the BridgePoint Editor and various model compile
 ==== 3.4 Bridge operations in External Entities defined in referred-to packages shall execute in the invoking component context.
 ===== 3.4.1 Note: As Bridge operations are not intended to be directly invocable, they shall not be displayed in Session Explorer.
 
+Note: as Package Referencing applies to Packages - not Components - no support has been extended to Provided/Required Signals/Operations
 
 === 4 Analysis
 
