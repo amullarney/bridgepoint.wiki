@@ -15,12 +15,13 @@ This capability is supported by the BridgePoint Editor and various model compile
 ==== 3.1 Assigned packages within any component shall be displayable in Session Explorer; they shall retain their pre-assignment names.
 ==== 3.2 Classes defined within a referred-to package shall appear as "children" of an assigned referring package in Session Explorer.
 ===== 3.2.1 Any instances of such classes, created within the parent component context, shall be displayable in Session Explorer.
-===== 3.2.2 Operations defined on such classes - both instance and class based - shall execute in invoking component context.
+===== 3.2.2 Operations defined on such classes - both instance and class based - shall execute in invoking the component context.
+====== 3.2.2.1 Note: Verifier does not support direct execution of instance-based operations; these are not displayed in SessionExplorer.
 ===== 3.2.3 Mathematically derived attributes defined on such classes shall evaluate correctly when accessed.
 ===== 3.2.4 State and transition activities defined in instance-based class models of such classes shall execute in invoking component context.
 ====== 3.2.4.1 Note: Class-based state models are not addressed: see BridgePoint issue 12218.
 ==== 3.3 Functions defined within a referred-to package shall appear as "children" of an assigned referring package in Session Explorer.
-===== 3.3.1 Any instances of such functions may be executed; they shall execute in the context of the parent component.
+===== 3.3.1 Any instances of such functions may be executed; they shall execute in the context of the invoking component.
 ==== 3.4 Bridge operations in External Entities defined in referred-to packages shall execute in the invoking component context.
 ===== 3.4.1 Note: As Bridge operations are not intended to be directly invocable, they shall not be displayed in Session Explorer.
 
