@@ -55,6 +55,7 @@ An inconsistent - and, where package references are in effect, erroneous - retri
 
 === 7 Implementation Comments
 
+The R1402 relationship is reflexive. So when specifying relationship chains in  .sql data, relationship phrases are required. Note that these must be enclosed in double single quote marks and must be formatted as the source phrases would appear after RSL $rc{..} processing.
 
 === 8 Acceptance Test
 
