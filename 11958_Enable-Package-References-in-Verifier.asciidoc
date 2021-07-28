@@ -53,6 +53,8 @@ Thus, referenced packages are scanned when evaluating assigned packages for cont
 
 An inconsistent - and, where package references are in effect, erroneous - retrieval of the execution engine in effect in TIM.java must be corrected. The consistent retrieval is timersMap.get(timersList.get(0))
 
+A missing relationship phrase attribute in org.xtuml.bp.core/arc/parse_chain.inc must be added to support reflexive associations.
+
 === 7 Implementation Comments
 
 The R1402 relationship is reflexive. So when specifying relationship chains in  .sql data, relationship phrases are required. Note that these must be enclosed in double single quote marks and must be formatted as the source phrases would appear after RSL $rc{..} processing.
